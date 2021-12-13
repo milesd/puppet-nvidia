@@ -1,0 +1,9 @@
+<%- |
+  String $version
+| -%>
+
+# set PATH for cuda <%= $version %> installation
+if [ -d "/usr/local/cuda-<%= $version %>/bin/" ]; then
+    export PATH=/usr/local/cuda-<%= $version %>/bin${PATH:+:${PATH}}
+    export LD_LIBRARY_PATH=/usr/local/cuda-<%= $version %>/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+fi
