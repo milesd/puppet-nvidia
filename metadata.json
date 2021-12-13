@@ -1,7 +1,7 @@
 {
-  "name": "monkyminer-nvidia",
-  "version": "0.5.0",
-  "author": "monkyminer",
+  "name": "monkygames-nvidia",
+  "version": "0.5.1",
+  "author": "monkygames",
   "summary": "Manages NVIDIA proprietary drivers",
   "license": "GPL-3.0-or-later",
   "source": "https://bitbucket.org/monkygames/puppet-nvidia/src",
