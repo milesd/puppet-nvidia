@@ -1,11 +1,5 @@
-# Changelog
+# NVIDIA Puppet Module Changelog
 
-All notable changes to this project will be documented in this file.
+## 2021-12-13 - Release 0.5.0
 
-## Release 0.1.0
-
-**Features**
-
-**Bugfixes**
-
-**Known Issues**
+- Initial Release.

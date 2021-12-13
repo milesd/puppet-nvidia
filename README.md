@@ -1,8 +1,8 @@
-# nvidia
+# NVIDIA
 
 ## Description
 
-Installs the proprietary nvidia drivers using the default-graphics PPA.  Also can install CUDA if requested.
+Installs the proprietary NVIDIA drivers using the default-graphics PPA.  Also can install CUDA if requested.
 
 ## Cuda Additional Setup
 
