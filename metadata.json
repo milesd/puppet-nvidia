@@ -1,13 +1,21 @@
 {
   "name": "monkyminer-nvidia",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "author": "monkyminer",
   "summary": "Manages NVIDIA proprietary drivers",
   "license": "GPL-3.0-or-later",
   "source": "https://bitbucket.org/monkygames/puppet-nvidia/src",
+  "project_page": "https://bitbucket.org/monkygames/puppet-nvidia",
+  "issues_url": "https://bitbucket.org/monkygames/puppet-nvidia/issues",
   "dependencies": [
-    {"name":"puppetlabs-apt","version_requirement": ">= 8.0.0 < 9.0.0"},
-    {"name":"puppetlabs-concat","version_requirement": ">= 7.0.0 < 8.0.0"}
+    {
+      "name": "puppetlabs-apt",
+      "version_requirement": ">= 8.0.0 < 9.0.0"
+    },
+    {
+      "name": "puppetlabs-concat",
+      "version_requirement": ">= 7.0.0 < 8.0.0"
+    }
   ],
   "operatingsystem_support": [
     {
