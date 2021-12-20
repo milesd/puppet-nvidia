@@ -8,7 +8,7 @@
 #   If this parameter is set, will update the bashrc file with cuda environment variables.
 #
 class nvidia::cuda (
-  String           $version          = '1.0.0',
+  String           $version          = '11-5',
   Optional[String] $bashrc_file_path = undef,
 ){
 
