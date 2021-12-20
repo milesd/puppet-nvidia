@@ -63,7 +63,7 @@ Data type: `String`
 
 The version of CUDA to install.
 
-Default value: '1.0.0'
+Default value: '11-5'
 
 ##### `basrc_file_path`
 
