@@ -1,0 +1,5 @@
+# puppet forge modules
+mod 'puppetlabs/stdlib'          , '8.1.0'
+mod 'puppetlabs/apt'             , '8.3.0'
+mod 'puppetlabs/concat'          , '7.1.1'
+mod 'puppet/systemd'             , '3.5.1'

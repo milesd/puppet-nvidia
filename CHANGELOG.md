@@ -1,5 +1,13 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-01-11 - Release 0.5.3
+
+- Added xorg configuration management.
+- Added overclocking management.
+- Added stdlib and systemd as a depedency.
+- Added Ubuntu 18.04 Support.
+- Added functional testing.
+
 ## 2021-12-21 - Release 0.5.2
 
 - Fixed the default version for cuda.

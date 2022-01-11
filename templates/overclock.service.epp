@@ -1,0 +1,15 @@
+<%-|
+  String $user,
+|-%>
+[Unit]
+Description=Starts GPU Overclocking
+
+[Service]
+TYPE=simple
+Restart=always
+RestartSec=1
+User=<%= $user %>
+ExecStart=/usr/local/bin/overclock.bash
+
+[Install]
+WantedBy=multi-user.target

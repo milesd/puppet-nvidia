@@ -12,20 +12,11 @@ class nvidia::cuda (
   Optional[String] $bashrc_file_path = undef,
 ){
 
-#deb http://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64 /
-#https://askubuntu.com/questions/1292120/is-there-a-ppa-for-having-nvidia-cuda-toolkit-with-the-latest-cuda-11-1-for-ub
-#deb http://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64 /
-#Set .bashrc
-
-#export DISTRO=ubuntu2004
-#export ARCHITECTURE=x86_64
-#sudo apt update
-#sudo add-apt-repository ppa:graphics-drivers
-#sudo apt-key adv --fetch-keys https://developer.download.nvidia.com/compute/cuda/repos/${DISTRO}/${ARCHITECTURE}/7fa2af80.pub 
-#sudo bash -c "echo deb\ http://developer.download.nvidia.com/compute/cuda/repos/${DISTRO}/${ARCHITECTURE}/\ / > /etc/apt/sources.list.d/cuda.list"  
-#sudo bash -c "echo deb\ http://developer.download.nvidia.com/compute/machine-learning/repos/${DISTRO}/${ARCHITECTURE}\ / > /etc/apt/sources.list.d/cuda_learn.list"  
   case $::os['release']['full'] {
-    '20.04', '21.04' : {
+    '18.04' : {
+      $repo_version = 'ubuntu1804'
+    }
+    '20.04', '21.04' , '21.10' : {
       $repo_version = 'ubuntu2004'
     }
     default : {

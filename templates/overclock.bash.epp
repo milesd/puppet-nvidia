@@ -1,0 +1,83 @@
+<%-|
+  # GMID is the id of the user I think, just check /run/user to set
+  Integer $user_id,
+  Integer $vram_freq,
+  Integer $gpu_freq,
+  Integer $fan_speed,
+  Integer $power_limit,
+  Integer $gpus,
+|-%>
+#!/bin/bash
+
+GDMID=<%= $user_id %>
+PRECMD="sudo DISPLAY=:0 XAUTHORITY=/run/user/${GDMID}/gdm/Xauthority"
+
+#Optimized RTX 3090 Mining Settings:
+#- TDP: 73%
+#- GPU: -400 MHz
+#- VRAM: +1500 MHz
+#- FANs: 100%
+
+POWER=<%= $power_limit %>
+VRAM=<%= $vram_freq %>
+GPU='<%= $gpu_freq %>'
+FAN=<%= $fan_speed %>
+
+# Sets the memory and gpu clock speed
+# $1 gpu id
+# $2 gpu_clock
+# $3 mem_rate
+function set_overclock {
+  gpu_id=$1
+  gpu_clock=$2
+  mem_rate=$3
+  $PRECMD nvidia-settings \
+    --assign "[gpu:${gpu_id}]/GPUGraphicsClockOffsetAllPerformanceLevels=${gpu_clock}" \
+    --assign "[gpu:${gpu_id}]/GPUMemoryTransferRateOffsetAllPerformanceLevels=${mem_rate}"
+}
+
+# Sets the fan speed.
+# $1 fan id1
+# $2 speed
+function set_fan_speed {
+  fan_id_1=$1
+  speed=$2
+  # Set the fan
+  $PRECMD nvidia-settings -a [fan:$fan_id_1]/GPUTargetFanSpeed=$speed
+}
+
+# Allows the fan to be controlled.
+function set_fan_ctrl {
+  gpu_id=$1
+  $PRECMD nvidia-settings -a [gpu:$gpu_id]/GPUFanControlState=1
+}
+
+# Sets the overlock for everything
+function overclock_card {
+  gpu_id=$1
+
+  $PRECMD nvidia-settings -a [gpu:0]/GpuPowerMizerMode=1 # set power mizer mode
+
+  set_fan_ctrl $gpu_id $gpu_id
+
+  # set the peristance mode
+  nvidia-smi -pm 1
+
+  set_overclock $gpu_id $GPU $VRAM
+
+  # set the power limits
+  nvidia-smi -i $gpu_id -pl $POWER
+}
+
+# overclock the gpus
+<%- slice(Integer[0,($gpus-1)], 1).each|$n| { -%>
+overclock_card <%= $n[0] %>
+<%- } -%>
+
+# set fan speeds
+FANS=$(nvidia-settings -q fans | grep -c 'fan')
+for i in {0..$FANS} ; do
+  set_fan_speed $i <%= $fan_speed %>
+done
+
+nvidia-smi

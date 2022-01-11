@@ -1,6 +1,6 @@
 {
   "name": "monkygames-nvidia",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "author": "monkygames",
   "summary": "Manages NVIDIA proprietary drivers",
   "license": "GPL-3.0-or-later",
@@ -15,14 +15,24 @@
     {
       "name": "puppetlabs-concat",
       "version_requirement": ">= 7.0.0 < 8.0.0"
+    },
+    {
+      "name": "puppetlabs-stdlib",
+      "version_requirement": ">= 7.0.0 < 9.0.0"
+    },
+    {
+      "name": "puppet-systemd",
+      "version_requirement": ">= 3.0.0 < 4.0.0"
     }
   ],
   "operatingsystem_support": [
     {
       "operatingsystem": "Ubuntu",
       "operatingsystemrelease": [
+        "18.04",
         "20.04",
-        "21.04"
+        "21.04",
+        "21.10"
       ]
     }
   ],
