@@ -16,6 +16,9 @@ class nvidia::cuda (
     '18.04' : {
       $repo_version = 'ubuntu1804'
     }
+    '22.04' : {
+      $repo_version = 'ubuntu2204'
+    }
     '20.04', '21.04' , '21.10' : {
       $repo_version = 'ubuntu2004'
     }
@@ -34,8 +37,8 @@ class nvidia::cuda (
   apt::source{'cuda':
     comment  => 'A repository for nvidia cuda',
     key      => {
-      id     => 'AE09FE4BBD223A84B2CCFCE3F60F4B3D7FA2AF80',
-      server => "https://developer.download.nvidia.com/compute/cuda/repos/${repo_version}/x86_64/7fa2af80.pub",
+      id     => 'EB693B3035CD5710E231E123A4B469963BF863CC',
+      server => "https://developer.download.nvidia.com/compute/cuda/repos/${repo_version}/x86_64/3bf863cc.pub",
     },
     location => "http://developer.download.nvidia.com/compute/cuda/repos/${repo_version}/x86_64/",
     repos    => '/',

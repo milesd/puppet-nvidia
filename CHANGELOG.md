@@ -1,5 +1,9 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-05-06 - Release 0.5.4
+
+- Updated Cuda Public Key as NVidia updated key in April 2022.
+
 ## 2022-01-11 - Release 0.5.3
 
 - Added xorg configuration management.
