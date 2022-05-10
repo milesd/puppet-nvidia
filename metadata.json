@@ -1,6 +1,6 @@
 {
   "name": "monkygames-nvidia",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "author": "monkygames",
   "summary": "Manages NVIDIA proprietary drivers",
   "license": "GPL-3.0-or-later",
@@ -32,7 +32,8 @@
         "18.04",
         "20.04",
         "21.04",
-        "21.10"
+        "21.10",
+        "22.04"
       ]
     }
   ],

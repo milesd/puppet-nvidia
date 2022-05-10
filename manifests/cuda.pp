@@ -16,14 +16,11 @@ class nvidia::cuda (
     '18.04' : {
       $repo_version = 'ubuntu1804'
     }
-    '22.04' : {
-      $repo_version = 'ubuntu2204'
-    }
     '20.04', '21.04' , '21.10' : {
       $repo_version = 'ubuntu2004'
     }
     default : {
-      fail("${::os::distro::release::full} unsupported")
+      fail("${::os['distro']['release']['full']} unsupported")
     }
   }
 
@@ -33,6 +30,12 @@ class nvidia::cuda (
   # gpg --show-keys
 
   include apt
+
+  #$gpg_file = '/etc/apt/trusted.gpg.d/cuda.pub'
+  #file{$gpg_file:
+  #  ensure => file,
+  #  source => "https://developer.download.nvidia.com/compute/cuda/repos/${repo_version}/x86_64/3bf863cc.pub",
+  #}
 
   apt::source{'cuda':
     comment  => 'A repository for nvidia cuda',
@@ -46,7 +49,8 @@ class nvidia::cuda (
     include  => {
       src => false,
       deb => true,
-    }
+    },
+    require  => File[$gpg_file],
   }
 
   package{"cuda-toolkit-${version}":
