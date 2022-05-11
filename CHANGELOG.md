@@ -1,5 +1,9 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-05-11 - Release 0.5.5
+
+- Refreshed apt after setting up apt keys for cuda.
+
 ## 2022-05-06 - Release 0.5.4
 
 - Updated Cuda Public Key as NVidia updated key in April 2022.

@@ -50,12 +50,17 @@ class nvidia::cuda (
       src => false,
       deb => true,
     },
-    require  => File[$gpg_file],
+  }
+
+  exec{'apt_cuda_update':
+    command     => '/usr/bin/apt update',
+    refreshonly => true,
+    subscribe   => Apt::Source['cuda'],
   }
 
   package{"cuda-toolkit-${version}":
     ensure  => latest,
-    require => Apt::Source['cuda'],
+    require => Exec['apt_cuda_update'],
   }
 
   package{'libcudnn8':
