@@ -27,14 +27,12 @@ Data type: `String`
 
 The version to install.
 
-Default value: '495'
-
 ##### `cuda_version`
 
 Data type: `Optional[String]`
 
 If this parmeter is set, will install cuda at the specified parameter.
-@example '11-5'
+@example '11-6'
 
 Default value: `undef`
 
@@ -64,8 +62,6 @@ The following parameters are available in the `nvidia::cuda` class.
 Data type: `String`
 
 The version of CUDA to install.
-
-Default value: '11-5'
 
 ##### `basrc_file_path`
 
