@@ -8,16 +8,22 @@
 #   If this parameter is set, will update the bashrc file with cuda environment variables.
 #
 class nvidia::cuda (
-  String           $version          = '11-5',
+  String           $version,
   Optional[String] $bashrc_file_path = undef,
 ){
 
   case $::os['release']['full'] {
     '18.04' : {
       $repo_version = 'ubuntu1804'
+      $install_libcudnn = true
     }
     '20.04', '21.04' , '21.10' : {
       $repo_version = 'ubuntu2004'
+      $install_libcudnn = true
+    }
+    '22.04' : {
+      $repo_version = 'ubuntu2204'
+      $install_libcudnn = false
     }
     default : {
       fail("${::os['distro']['release']['full']} unsupported")
@@ -63,9 +69,11 @@ class nvidia::cuda (
     require => Exec['apt_cuda_update'],
   }
 
-  package{'libcudnn8':
-    ensure  => latest,
-    require => Package["cuda-toolkit-${version}"],
+  if $install_libcudnn {
+    package{'libcudnn8':
+      ensure  => latest,
+      require => Package["cuda-toolkit-${version}"],
+    }
   }
 
   if $bashrc_file_path {
@@ -75,7 +83,7 @@ class nvidia::cuda (
       content => epp('nvidia/cuda_bashrc.epp',{
         version => $version_major[0],
       }),
-      require => Package['libcudnn8'],
+      require => Package["cuda-toolkit-${version}"],
     }
   }
 }

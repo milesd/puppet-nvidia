@@ -1,0 +1,7 @@
+---
+
+# Defaults for main
+nvidia::version                : '510'
+
+# Defaults for CUDA class
+nvidia::cuda::version          : '11-7'

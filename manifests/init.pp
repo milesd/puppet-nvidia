@@ -5,14 +5,14 @@
 #
 # @param cuda_version
 #   If this parmeter is set, will install cuda at the specified parameter.
-#   @example '11-5'
+#   @example '11-6'
 #
 # @param basrc_file_path
 #   The path to the basrch file to update (uses concat).
 #   If this parameter is set, will update the bashrc file with cuda environment variables.
 #
-class nvidia(
-  String           $version          = '495',
+class nvidia (
+  String           $version,
   Optional[String] $cuda_version     = undef,
   Optional[String] $bashrc_file_path = undef,
 ){

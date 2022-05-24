@@ -1,5 +1,14 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-05-24 - Release 0.5.6
+
+- Added Ubuntu 22.04 support.
+- Applied a fix for fan control not working in Ubuntu 22.04.
+  Requires a system reboot after application.
+- Added hiera parameter defaults.
+- Changed the default version of cuda to 11-7 (where possible)
+- Changed the default version of the nvidia driver to 510 (where possible).
+
 ## 2022-05-11 - Release 0.5.5
 
 - Refreshed apt after setting up apt keys for cuda.

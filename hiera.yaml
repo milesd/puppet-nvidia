@@ -15,7 +15,11 @@ hierarchy:
       - "os/%{facts.os.family}/%{facts.kernelrelease}.yaml"
   - name: "osfamily"
     paths:
+      - "os/%{facts.os.release.full}.yaml"
       - "os/%{facts.os.name}.yaml"
       - "os/%{facts.os.family}.yaml"
+  - name : "os version"
+    paths:
+      - "os/%{facts.os.release.full}.yaml"
   - name: 'common'
     path: 'common.yaml'
