@@ -1,5 +1,10 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-06-06 - Release 0.5.7
+
+- Updated for new puppet linting.
+- Switched to using $facts variable.
+
 ## 2022-05-24 - Release 0.5.6
 
 - Added Ubuntu 22.04 support.

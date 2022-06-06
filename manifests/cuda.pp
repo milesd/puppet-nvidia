@@ -3,16 +3,15 @@
 # @param version
 #   The version of CUDA to install.
 #
-# @param basrc_file_path
+# @param bashrc_file_path
 #   The path to the basrch file to update (uses concat).
 #   If this parameter is set, will update the bashrc file with cuda environment variables.
 #
 class nvidia::cuda (
   String           $version,
   Optional[String] $bashrc_file_path = undef,
-){
-
-  case $::os['release']['full'] {
+) {
+  case $facts['os']['release']['full'] {
     '18.04' : {
       $repo_version = 'ubuntu1804'
       $install_libcudnn = true
@@ -26,7 +25,7 @@ class nvidia::cuda (
       $install_libcudnn = false
     }
     default : {
-      fail("${::os['distro']['release']['full']} unsupported")
+      fail("${facts['os']['release']['full']} unsupported")
     }
   }
 
@@ -43,7 +42,7 @@ class nvidia::cuda (
   #  source => "https://developer.download.nvidia.com/compute/cuda/repos/${repo_version}/x86_64/3bf863cc.pub",
   #}
 
-  apt::source{'cuda':
+  apt::source { 'cuda':
     comment  => 'A repository for nvidia cuda',
     key      => {
       id     => 'EB693B3035CD5710E231E123A4B469963BF863CC',
@@ -58,19 +57,19 @@ class nvidia::cuda (
     },
   }
 
-  exec{'apt_cuda_update':
+  exec { 'apt_cuda_update':
     command     => '/usr/bin/apt update',
     refreshonly => true,
     subscribe   => Apt::Source['cuda'],
   }
 
-  package{"cuda-toolkit-${version}":
+  package { "cuda-toolkit-${version}":
     ensure  => latest,
     require => Exec['apt_cuda_update'],
   }
 
   if $install_libcudnn {
-    package{'libcudnn8':
+    package { 'libcudnn8':
       ensure  => latest,
       require => Package["cuda-toolkit-${version}"],
     }
@@ -78,10 +77,10 @@ class nvidia::cuda (
 
   if $bashrc_file_path {
     $version_major = split($version,'-')
-    concat::fragment{'cuda_bashrc':
+    concat::fragment { 'cuda_bashrc':
       target  => $bashrc_file_path,
       content => epp('nvidia/cuda_bashrc.epp',{
-        version => $version_major[0],
+          version => $version_major[0],
       }),
       require => Package["cuda-toolkit-${version}"],
     }

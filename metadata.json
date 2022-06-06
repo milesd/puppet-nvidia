@@ -1,6 +1,6 @@
 {
   "name": "monkygames-nvidia",
-  "version": "0.5.6",
+  "version": "0.5.7",
   "author": "monkygames",
   "summary": "Manages NVIDIA proprietary drivers",
   "license": "GPL-3.0-or-later",
@@ -43,7 +43,7 @@
       "version_requirement": ">= 6.21.0 < 8.0.0"
     }
   ],
-  "pdk-version": "2.4.0",
-  "template-url": "pdk-default#2.4.0",
-  "template-ref": "tags/2.4.0-0-gfa6b6d2"
+  "pdk-version": "2.5.0",
+  "template-url": "pdk-default#2.5.0",
+  "template-ref": "tags/2.5.0-0-g369d483"
 }

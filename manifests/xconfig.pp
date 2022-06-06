@@ -5,27 +5,28 @@
 #
 #
 class nvidia::xconfig (
-){
+) {
   # Use custom fact to get GPUs and IDs.
-  $ids = $::gpus_pci_ids
+  $ids = $facts['gpus_pci_ids']
 
   notice("ids = ${ids}")
   if $ids {
-    file{'/etc/X11/xorg.conf':
+    file { '/etc/X11/xorg.conf':
       ensure  => file,
       content => epp('nvidia/xorg.conf.epp',
-      {
-        gpus         => size($ids),
-        gpus_pci_ids => $ids
-      })
+        {
+          gpus         => size($ids),
+          gpus_pci_ids => $ids
+        }
+      ),
     }
   }
 
   # fix for fan control
-  case $::os['release']['full'] {
+  case $facts['os']['release']['full'] {
     '22.04' : {
       $repo_version = 'ubuntu1804'
-      file_line{'fan_control_fix':
+      file_line { 'fan_control_fix':
         path => '/etc/X11/Xwrapper.config',
         line => 'needs_root_rights=yes',
       }
