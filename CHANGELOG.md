@@ -1,5 +1,9 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-08-04 - Release 0.5.8
+
+- Fixed fan control script.
+
 ## 2022-06-06 - Release 0.5.7
 
 - Updated for new puppet linting.

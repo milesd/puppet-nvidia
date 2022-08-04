@@ -56,7 +56,7 @@ function set_fan_ctrl {
 function overclock_card {
   gpu_id=$1
 
-  $PRECMD nvidia-settings -a [gpu:0]/GpuPowerMizerMode=1 # set power mizer mode
+  $PRECMD nvidia-settings -a [gpu:$gpu_id]/GpuPowerMizerMode=1 # set power mizer mode
 
   set_fan_ctrl $gpu_id $gpu_id
 
@@ -75,8 +75,9 @@ overclock_card <%= $n[0] %>
 <%- } -%>
 
 # set fan speeds
-FANS=$(nvidia-settings -q fans | grep -c 'fan')
-for i in {0..$FANS} ; do
+FANS=$($PRECMD nvidia-settings -q fans | grep -c 'fan')
+FANS=$(($FANS-1))
+for i in $(seq 0 $FANS) ; do
   set_fan_speed $i <%= $fan_speed %>
 done
 
