@@ -1,5 +1,9 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-11-08 - Release 0.5.9
+
+- Added file management for xwrapper.conf.
+
 ## 2022-08-04 - Release 0.5.8
 
 - Fixed fan control script.

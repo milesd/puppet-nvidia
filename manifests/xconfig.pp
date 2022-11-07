@@ -26,9 +26,15 @@ class nvidia::xconfig (
   case $facts['os']['release']['full'] {
     '22.04' : {
       $repo_version = 'ubuntu1804'
+
+      file { '/etc/X11/Xwrapper.config':
+        ensure => file,
+      }
+
       file_line { 'fan_control_fix':
-        path => '/etc/X11/Xwrapper.config',
-        line => 'needs_root_rights=yes',
+        path    => '/etc/X11/Xwrapper.config',
+        line    => 'needs_root_rights=yes',
+        require => File['/etc/X11/Xwrapper.config'],
       }
     }
     default : {
