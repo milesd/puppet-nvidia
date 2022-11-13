@@ -1,5 +1,9 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-11-14 - Release 0.5.10
+
+- Set overclock service to be enabled on restart.
+
 ## 2022-11-08 - Release 0.5.9
 
 - Added file management for xwrapper.conf.

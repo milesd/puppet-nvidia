@@ -52,17 +52,14 @@ class nvidia::overclock (
   }
   if $enable_service {
     systemd::unit_file { 'overclock.service':
+      active    => true,
+      enable    => true,
       content   => epp('nvidia/overclock.service.epp',
         {
           user => $user,
         }
       ),
       subscribe => File['/usr/local/bin/overclock.bash'],
-    }
-
-    service { 'overclock':
-      ensure    => running,
-      subscribe => Systemd::Unit_file['overclock.service'],
     }
   }
 }
