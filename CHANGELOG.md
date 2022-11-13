@@ -1,5 +1,9 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-11-14 - Release 0.5.11
+
+- Fixed syntax in overclock service file.
+
 ## 2022-11-14 - Release 0.5.10
 
 - Set overclock service to be enabled on restart.

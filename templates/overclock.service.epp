@@ -5,7 +5,7 @@
 Description=Starts GPU Overclocking
 
 [Service]
-TYPE=simple
+Type=simple
 Restart=always
 RestartSec=1
 User=<%= $user %>
