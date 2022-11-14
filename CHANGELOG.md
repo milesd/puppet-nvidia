@@ -1,5 +1,9 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-11-15 - Release 0.5.12
+
+- Fixed multiple GPU X configuration bug.
+
 ## 2022-11-14 - Release 0.5.11
 
 - Fixed syntax in overclock service file.

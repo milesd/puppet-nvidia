@@ -9,7 +9,8 @@ class nvidia::xconfig (
   # Use custom fact to get GPUs and IDs.
   $ids = $facts['gpus_pci_ids']
 
-  notice("ids = ${ids}")
+  $gpu_size = size($ids)
+
   if $ids {
     file { '/etc/X11/xorg.conf':
       ensure  => file,
