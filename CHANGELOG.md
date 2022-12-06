@@ -1,5 +1,9 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-12-06 - Release 0.5.13
+
+- Updated overclock to use FAN veriable instead of puppet template assigning in the loop.
+
 ## 2022-11-15 - Release 0.5.12
 
 - Fixed multiple GPU X configuration bug.

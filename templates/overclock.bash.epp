@@ -78,7 +78,7 @@ overclock_card <%= $n[0] %>
 FANS=$($PRECMD nvidia-settings -q fans | grep -c 'fan')
 FANS=$(($FANS-1))
 for i in $(seq 0 $FANS) ; do
-  set_fan_speed $i <%= $fan_speed %>
+  set_fan_speed $i $FAN
 done
 
 nvidia-smi
