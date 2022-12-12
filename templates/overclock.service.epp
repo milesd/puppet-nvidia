@@ -3,7 +3,7 @@
 |-%>
 [Unit]
 Description=Starts GPU Overclocking
-After=syslog.target network.target multi-user.target display-manager.service
+After=display-manager.service
 
 [Service]
 Type=oneshot
