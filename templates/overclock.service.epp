@@ -3,6 +3,8 @@
 |-%>
 [Unit]
 Description=Starts GPU Overclocking
+After=syslog.target network.target multi-user.target display-manager.service
+Require=display-manager.service
 
 [Service]
 Type=oneshot
@@ -10,8 +12,6 @@ Restart=always
 RestartSec=1
 User=<%= $user %>
 ExecStart=/usr/local/bin/overclock.bash
-After=syslog.target network.target multi-user.target display-manager.service
-Require=display-manager.service
 
 [Install]
 WantedBy=multi-user.target
