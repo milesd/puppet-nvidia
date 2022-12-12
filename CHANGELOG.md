@@ -1,5 +1,9 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-12-13 - Release 0.5.14
+
+- TODO: Fixed Overclock service to run after X Starts.
+
 ## 2022-12-06 - Release 0.5.13
 
 - Updated overclock to use FAN veriable instead of puppet template assigning in the loop.
