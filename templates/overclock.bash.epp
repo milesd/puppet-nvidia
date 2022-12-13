@@ -69,16 +69,31 @@ function overclock_card {
   nvidia-smi -i $gpu_id -pl $POWER
 }
 
-# overclock the gpus
-<%- slice(Integer[0,($gpus-1)], 1).each|$n| { -%>
-overclock_card <%= $n[0] %>
-<%- } -%>
+/usr/bin/nvidia-smi 1>/tmp/overclock.log
+SMI_RESULT=$?
+echo -e "\n"
 
-# set fan speeds
-FANS=$($PRECMD nvidia-settings -q fans | grep -c 'fan')
-FANS=$(($FANS-1))
-for i in $(seq 0 $FANS) ; do
-  set_fan_speed $i $FAN
-done
+if [ $SMI_RESULT -eq 0 ]; then
 
-nvidia-smi
+  echo -e "\e[32mnvidia-smi: EXEC OK!\e[93m\n"
+  cat /tmp/nvsmi-load.log
+  echo -e "\e[0m\n\n"
+
+  # overclock the gpus
+  <%- slice(Integer[0,($gpus-1)], 1).each|$n| { -%>
+  overclock_card <%= $n[0] %>
+  <%- } -%>
+
+  # set fan speeds
+  FANS=$($PRECMD nvidia-settings -q fans | grep -c 'fan')
+  FANS=$(($FANS-1))
+  for i in $(seq 0 $FANS) ; do
+    set_fan_speed $i $FAN
+  done
+
+  nvidia-smi
+
+else
+    echo -e "\e[91mERROR: $SMI_RESULT\e[0m\n\n"
+fi
+
