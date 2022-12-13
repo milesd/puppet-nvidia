@@ -75,10 +75,6 @@ echo -e "\n"
 
 if [ $SMI_RESULT -eq 0 ]; then
 
-  #echo -e "\e[32mnvidia-smi: EXEC OK!\e[93m\n"
-  #cat /tmp/nvsmi-load.log
-  #echo -e "\e[0m\n\n"
-
   # overclock the gpus
   <%- slice(Integer[0,($gpus-1)], 1).each|$n| { -%>
   overclock_card <%= $n[0] %>
