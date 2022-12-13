@@ -2,7 +2,7 @@
   String $user,
 |-%>
 [Unit]
-Description=Starts GPU Overclocking
+Description=GPU Overclocking Service
 After=display-manager.service
 
 [Service]
