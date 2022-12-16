@@ -1,6 +1,6 @@
 <%-|
-  Integer       $gpus,
-  Array[String] $gpus_pci_ids,
+  Integer $gpus,
+  Array    $gpus_pci_ids,
 |-%>
 
 # === Default Settings for a single monitor === #

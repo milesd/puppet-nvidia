@@ -103,10 +103,11 @@ The following parameters are available in the `nvidia::overclock` class:
 * [`user`](#-nvidia--overclock--user)
 * [`user_id`](#-nvidia--overclock--user_id)
 * [`gpu_freq`](#-nvidia--overclock--gpu_freq)
+* [`vram_freq`](#-nvidia--overclock--vram_freq)
 * [`power_limit`](#-nvidia--overclock--power_limit)
 * [`fan_speed`](#-nvidia--overclock--fan_speed)
-* [`vram_freq`](#-nvidia--overclock--vram_freq)
-* [`gpus`](#-nvidia--overclock--gpus)
+* [`gpu_size`](#-nvidia--overclock--gpu_size)
+* [`gpu_profiles`](#-nvidia--overclock--gpu_profiles)
 * [`enable_service`](#-nvidia--overclock--enable_service)
 
 ##### <a name="-nvidia--overclock--user"></a>`user`
@@ -125,35 +126,48 @@ The id of the user to run the overclock script (requires sudo access).
 
 Data type: `Integer`
 
-Controls the GPUGraphicsClockOffset from nvidia-settings for each GPU.
-
-##### <a name="-nvidia--overclock--power_limit"></a>`power_limit`
-
-Data type: `Integer`
-
-Specifies maximum power limit in watts for each GPU.
-
-##### <a name="-nvidia--overclock--fan_speed"></a>`fan_speed`
-
-Data type: `Integer`
-
-The percentage to set the speed of the fan.
+Controls the GPUGraphicsClockOffset from nvidia-settings for the default GPU.
 
 ##### <a name="-nvidia--overclock--vram_freq"></a>`vram_freq`
 
 Data type: `Integer`
 
-Controls the GPUMemoryTransferRateOffset from nvidia-settings for each GPU.
+Controls the GPUMemoryTransferRateOffset from nvidia-settings for each default GPU.
 Note, GUI tools generally double the value you see when it is set via command line, so you may need to double this setting
 for the desired result.
 
-##### <a name="-nvidia--overclock--gpus"></a>`gpus`
+##### <a name="-nvidia--overclock--power_limit"></a>`power_limit`
+
+Data type: `Integer`
+
+Specifies maximum power limit in watts for the default GPU.
+
+##### <a name="-nvidia--overclock--fan_speed"></a>`fan_speed`
+
+Data type: `Integer`
+
+The percentage to set the speed for all GPU Fans.
+
+##### <a name="-nvidia--overclock--gpu_size"></a>`gpu_size`
 
 Data type: `Integer`
 
 The number of GPUs to control in the system.
 
 Default value: `size($facts['gpus_pci_ids'])`
+
+##### <a name="-nvidia--overclock--gpu_profiles"></a>`gpu_profiles`
+
+Data type: `Optional[Hash]`
+
+A hash with the name of the card specified with the following.
+* 'id'            :
+    'card name'   :
+    'gpu_freq'    :
+    'vram_freq'   :
+    'power_limit' :
+
+Default value: `undef`
 
 ##### <a name="-nvidia--overclock--enable_service"></a>`enable_service`
 

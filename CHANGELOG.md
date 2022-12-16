@@ -1,5 +1,10 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-12-16 - Release 0.6.0
+
+- Added GPU profiles for overclocking based on the name of the GPU.
+- Breaking parameter changes due to new profile settings.
+
 ## 2022-12-13 - Release 0.5.14
 
 - Fixed Overclock service to run after X Starts.

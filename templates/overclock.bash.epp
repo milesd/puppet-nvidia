@@ -5,23 +5,49 @@
   Integer $gpu_freq,
   Integer $fan_speed,
   Integer $power_limit,
-  Integer $gpus,
+  Integer $gpu_size,
+  Optional[Hash]    $gpu_profiles = undef,
 |-%>
 #!/bin/bash
 
 GDMID=<%= $user_id %>
 PRECMD="sudo DISPLAY=:0 XAUTHORITY=/run/user/${GDMID}/gdm/Xauthority"
 
-#Optimized RTX 3090 Mining Settings:
-#- TDP: 73%
-#- GPU: -400 MHz
-#- VRAM: +1500 MHz
-#- FANs: 100%
+# Default Overclock Settings
+function set_profile_default {
+  POWER=<%= $power_limit %>
+  VRAM=<%= $vram_freq %>
+  GPU='<%= $gpu_freq %>'
+  FAN=<%= $fan_speed %>
+}
 
-POWER=<%= $power_limit %>
-VRAM=<%= $vram_freq %>
-GPU='<%= $gpu_freq %>'
-FAN=<%= $fan_speed %>
+<%- if $gpu_profiles { -%>
+# Create a dictionary of profiles
+declare -A profile_dictionary
+
+# Card Specific Profiles
+  <%- $gpu_profiles.each|Integer $key, Hash $value| { -%>
+function set_profile_<%= $key %> {
+  POWER=<%= $value['power_limit'] %>
+  VRAM=<%= $value['vram_freq'] %>
+  GPU='<%= $value['gpu_freq'] %>'
+}
+
+# add the card to the dictionary
+profile_dictionary['<%= $value['card_name'] %>']=<%= $key %>
+  <%- } -%>
+<%- } -%>
+
+# Sets the overlocks based on the GPU ID.
+# $1 the GPU ID.
+function set_overclock_by_card_id {
+  product_name=$(nvidia-smi -q -i 0 | grep 'Product Name' | cut -f2 -d ':' | sed -e 's/^[ \t]*//')
+  if [ "${#profile_dictionary[@]}" -ne 0 ]; then
+    set_profile_${profile_dictionary["$product_name"]}
+  else
+    set_profile_default
+  fi
+}
 
 # Sets the memory and gpu clock speed
 # $1 gpu id
@@ -75,8 +101,15 @@ echo -e "\n"
 
 if [ $SMI_RESULT -eq 0 ]; then
 
+  set_profile_default
   # overclock the gpus
-  <%- slice(Integer[0,($gpus-1)], 1).each|$n| { -%>
+  <%- slice(Integer[0,($gpu_size-1)], 1).each|$n| { -%>
+  # check if there are any profiles
+  if [ "${#profile_dictionary[@]}" -ne 0 ]; then
+    set_overclock_by_card_id <%= $n[0] %>
+  else
+    set_profile_default
+  fi
   overclock_card <%= $n[0] %>
   <%- } -%>
 

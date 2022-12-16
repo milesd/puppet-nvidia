@@ -40,15 +40,33 @@ contain nvidia::xconfig
 
 ## Overclocking
 
-This module provides a script and service for overclocking NVIDIA GPUs.  The nvidia::overclock class sets the following GPU settings:
+This module provides a script and service for overclocking NVIDIA GPUs.  The nvidia::overclock class sets the following GPU settings for defaults:
 
 * Power Limit
 * Core Clock
 * Memory Frequency
 * Fan Speed
 
-Presently, all GPUs configured will use the same settings.  If there is interest, the class can be modified to have individual
-GPU profiles for heterogenous NVIDIA GPU configurations.
+GPU Profiles have been added to configure cards based on their product name.
+To specify a profile, create a hash with an integer id and the product name that is returned by nvidia-smi.  To find the product name, nvidia settings GUI can be used, just look at the GPU and the 'Graphics Processor'.
+
+Or from the command line:
+
+```bash
+nvidia-smi -i [CARD_ID] -q | grep 'Product Name'
+```
+
+The hash format is as below
+
+```yaml
+   'id'              :
+       'card_name'   :
+       'gpu_freq'    :
+       'vram_freq'   :
+       'power_limit' :
+```
+
+To have multiple GPU profiles, create new hash entries incrementing the id each time.
 
 ## API
 
