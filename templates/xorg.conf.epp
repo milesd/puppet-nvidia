@@ -41,10 +41,7 @@ EndSection
 
 Section "Device"
     Identifier     "Device0"
-    Driver         "nvidia"
-    VendorName     "NVIDIA Corporation"
     Screen         0
-    # allow overclocking
 EndSection
 
 Section "Screen"
