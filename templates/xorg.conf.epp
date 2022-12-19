@@ -43,9 +43,8 @@ Section "Device"
     Identifier     "Device0"
     Driver         "nvidia"
     VendorName     "NVIDIA Corporation"
+    Screen         0
     # allow overclocking
-    Option         "AllowEmptyInitialConfiguration" "True"
-    Option         "Coolbits" "28"
 EndSection
 
 Section "Screen"
@@ -53,6 +52,8 @@ Section "Screen"
     Device         "Device0"
     Monitor        "Monitor0"
     DefaultDepth    24
+    Option         "AllowEmptyInitialConfiguration" "True"
+    Option         "Coolbits" "28"
     SubSection     "Display"
         Depth       24
     EndSubSection
@@ -67,6 +68,8 @@ Section "Screen"
     Device         "Device<%= $n[0] %>"
     Monitor        "Monitor<%= $n[0] %>"
     DefaultDepth    24
+    Option         "AllowEmptyInitialConfiguration" "True"
+    Option         "Coolbits" "28"
     SubSection     "Display"
         Depth       24
     EndSubSection
@@ -75,9 +78,7 @@ EndSection
 Section "Monitor"
     Identifier     "Monitor<%= $n[0] %>"
     VendorName     "Unknown"
-    ModelName      "CRT-N"
-    HorizSync      28.0 - 33.0
-    VertRefresh    43.0 - 72.0
+    ModelName      "Unknown"
     Option         "DPMS"
 EndSection
 
@@ -85,8 +86,7 @@ Section "Device"
     Identifier     "Device<%= $n[0] %>"
     Driver         "nvidia"
     VendorName     "NVIDIA Corporation"
-    Option         "AllowEmptyInitialConfiguration" "True"
-    Option         "Coolbits" "28"
     BusID          "PCI:<%= $gpus_pci_ids[$n[0]-1] %>:00"
+    Screen         "Device<%= $n[0] %>"
 EndSection
 <%- } -%>
