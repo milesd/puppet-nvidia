@@ -1,5 +1,10 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-12-19 - Release 0.6.1
+
+- Fixed a bug of assigning profiles in the overclock script.
+- Fixed an issue with Xorg config causing X to fail with greater than 4 GPUs.
+
 ## 2022-12-16 - Release 0.6.0
 
 - Added GPU profiles for overclocking based on the name of the GPU.

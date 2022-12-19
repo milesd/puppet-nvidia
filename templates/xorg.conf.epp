@@ -84,6 +84,6 @@ Section "Device"
     Driver         "nvidia"
     VendorName     "NVIDIA Corporation"
     BusID          "PCI:<%= $gpus_pci_ids[$n[0]-1] %>:00"
-    Screen         "<%= $n[0] %>"
+    Screen         <%= $n[0] %>
 EndSection
 <%- } -%>
