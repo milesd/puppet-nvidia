@@ -41,7 +41,8 @@ profile_dictionary['<%= $value['card_name'] %>']=<%= $key %>
 # Sets the overlocks based on the GPU ID.
 # $1 the GPU ID.
 function set_overclock_by_card_id {
-  product_name=$(nvidia-smi -q -i 0 | grep 'Product Name' | cut -f2 -d ':' | sed -e 's/^[ \t]*//')
+  id=$1
+  product_name=$(nvidia-smi -q -i $id | grep 'Product Name' | cut -f2 -d ':' | sed -e 's/^[ \t]*//')
   if [ "${#profile_dictionary[@]}" -ne 0 ]; then
     set_profile_${profile_dictionary["$product_name"]}
   else
