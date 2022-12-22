@@ -1,8 +1,9 @@
 # NVIDIA Puppet Module Changelog
 
-## 2022-12-2? - Release 0.6.2
+## 2022-12-22 - Release 0.6.2
 
 - Removed debugging code.
+- Updated stdlib and apt versions as was causing Issue #3.
 
 ## 2022-12-19 - Release 0.6.1
 
