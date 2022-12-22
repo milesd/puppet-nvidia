@@ -1,5 +1,9 @@
 # NVIDIA Puppet Module Changelog
 
+## 2022-12-2? - Release 0.6.2
+
+- Removed debugging code.
+
 ## 2022-12-19 - Release 0.6.1
 
 - Fixed a bug of assigning profiles in the overclock script.

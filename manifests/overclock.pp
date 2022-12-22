@@ -45,13 +45,6 @@ class nvidia::overclock (
   Optional[Hash] $gpu_profiles   = undef,
   Boolean        $enable_service = false,
 ) {
-  notice($gpu_profiles)
-  notice($gpu_profiles[0])
-  notice($gpu_profiles[0]['power_limit'])
-  $gpu_profiles.each|$key, Hash $value| {
-    notice($key)
-    notice($value['vram_freq'])
-  }
   file { '/usr/local/bin/overclock.bash':
     ensure  => file,
     owner   => $user,

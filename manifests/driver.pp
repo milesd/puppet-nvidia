@@ -14,7 +14,6 @@ class nvidia::driver (
   # install the driver
   package { "nvidia-driver-${version}":
     ensure  => latest,
-    #require => Exec['update_nvidia_ppa'],
     require => Apt::Ppa['ppa:graphics-drivers/ppa'],
   }
 }
